@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PADEBOX - Smart Eco-Packaging</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#16a34a', // Aksen hijau daun
+                            dark: '#064e3b',  // Hijau tua untuk footer
+                            light: '#f0fdf4', // Hijau sangat muda untuk latar
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .img-placeholder {
+            background-color: #f3f4f6;
+            border: 2px dashed #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-weight: 500;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Custom styles for FAQ accordion */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white antialiased">
+
+    <header class="fixed w-full bg-white/95 backdrop-blur-md border-b border-gray-100 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-8 h-8 bg-brand-green rounded-lg flex items-center justify-center">
+                        <i data-lucide="package" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <a href="#" class="text-2xl font-extrabold text-gray-900 tracking-tight">PADE<span class="text-brand-green">BOX</span></a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="#beranda" class="text-gray-600 hover:text-brand-green font-medium transition-colors">Beranda</a>
+                    <a href="#pilar" class="text-gray-600 hover:text-brand-green font-medium transition-colors">Value</a>
+                    <a href="#ekosistem" class="text-gray-600 hover:text-brand-green font-medium transition-colors">Ekosistem PADEBOX</a>
+                    <a href="#katalog" class="text-gray-600 hover:text-brand-green font-medium transition-colors">Katalog B2B</a>
+                    <a href="#sertifikasi" class="text-gray-600 hover:text-brand-green font-medium transition-colors">Sertifikasi & Keamanan</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <a href="#" class="btn-pesan bg-gray-900 hover:bg-gray-800 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg flex items-center gap-2 text-sm">
+                        Kemitraan (Waitlist) <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex lg:hidden items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-green focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-6 space-y-1 shadow-lg">
+                <a href="#beranda" class="block px-3 py-2 text-gray-600 font-medium hover:bg-green-50 hover:text-brand-green rounded-md">Beranda</a>
+                <a href="#pilar" class="block px-3 py-2 text-gray-600 font-medium hover:bg-green-50 hover:text-brand-green rounded-md">Value Proposition</a>
+                <a href="#ekosistem" class="block px-3 py-2 text-gray-600 font-medium hover:bg-green-50 hover:text-brand-green rounded-md">Ekosistem PADEBOX</a>
+                <a href="#katalog" class="block px-3 py-2 text-gray-600 font-medium hover:bg-green-50 hover:text-brand-green rounded-md">Katalog (Batch)</a>
+                <a href="#sertifikasi" class="block px-3 py-2 text-gray-600 font-medium hover:bg-green-50 hover:text-brand-green rounded-md">Sertifikasi</a>
+                <a href="#" class="btn-pesan block w-full text-center mt-4 bg-gray-900 text-white px-6 py-3 rounded-full font-medium">Daftar Waitlist Kemitraan</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="beranda" class="pt-32 pb-20 lg:pt-48 lg:pb-32 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 -z-10 opacity-10">
+            <svg width="500" height="500" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#16a34a" d="M45.7,-76.4C58.9,-69.3,69,-55.9,76.5,-41.6C84,-27.3,88.9,-12.1,88.4,2.9C87.9,17.9,81.9,32.7,72.4,44.9C62.9,57.1,49.8,66.7,35.4,73.4C21,80.1,5.3,83.9,-9.5,82.4C-24.3,80.9,-38.2,74.1,-50.2,64.2C-62.2,54.3,-72.3,41.3,-79.1,26.4C-85.9,11.5,-89.4,-5.2,-85.4,-20.5C-81.4,-35.8,-69.9,-49.7,-56,-58.5C-42.1,-67.3,-25.8,-71,-9.8,-72.5C6.2,-74,22.4,-73.3,32.5,-80.5L45.7,-76.4Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-light text-brand-green font-semibold text-xs tracking-wider uppercase mb-6 border border-green-100">
+                        <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                        Green Packaging Manufacturing
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                        Smart Eco-Packaging Berbasis <span class="text-brand-green">Ekonomi Sirkular.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Kami mengolah limbah jerami padi menjadi kemasan 100% biodegradable. Dilengkapi dengan <b>Halal Digital Tracking</b> dan model <b>Kemitraan B2B Eksklusif</b> untuk memastikan supply chain bisnis F&B Anda tetap aman dan berkelanjutan.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#" class="btn-pesan bg-brand-green hover:bg-green-700 text-white px-8 py-4 rounded-full font-medium text-lg transition-all shadow-lg hover:shadow-xl flex justify-center items-center gap-2">
+                            Mulai Kemitraan
+                        </a>
+                        <a href="#ekosistem" class="bg-white text-gray-700 border border-gray-200 hover:border-brand-green hover:text-brand-green px-8 py-4 rounded-full font-medium text-lg transition-all flex justify-center items-center">
+                            Pelajari Proses Produksi
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-5 mt-16 lg:mt-0 relative">
+                    <!-- Elemen dekoratif -->
+                    <div class="absolute -inset-4 bg-brand-light rounded-[3rem] -z-10 transform rotate-3"></div>
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] img-placeholder border border-gray-100 bg-white">
+                        <div class="flex flex-col items-center p-6 text-center">
+                            <i data-lucide="scan-line" class="w-16 h-16 text-brand-green mb-4"></i>
+                            <span class="text-gray-400 text-sm font-medium px-4">[Visual: Produk PADEBOX dengan QR Code Halal Digital Tracking di atas meja estetik]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pilar" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-green font-bold tracking-wider uppercase text-sm mb-2 block">Value Proposition</span>
+                <h2 class="text-3xl font-bold mb-4">5 Pilar Inovasi PADEBOX</h2>
+                <p class="text-gray-400">Integrasi antara keberlanjutan lingkungan, keamanan pangan, dan kemajuan teknologi.</p>
+            </div>
+
+            <!-- 5 Pilar Sesuai Dokumen -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div class="bg-gray-800/50 border border-gray-700 p-6 rounded-2xl text-center hover:bg-gray-800 transition-colors">
+                    <div class="w-14 h-14 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-green">
+                        <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-sm uppercase tracking-wide mb-2">Ekonomi Sirkular</h3>
+                    <p class="text-xs text-gray-400">Pemanfaatan kembali limbah pertanian hulu ke hilir.</p>
+                </div>
+                
+                <div class="bg-gray-800/50 border border-gray-700 p-6 rounded-2xl text-center hover:bg-gray-800 transition-colors">
+                    <div class="w-14 h-14 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-green">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-sm uppercase tracking-wide mb-2">Ramah Lingkungan</h3>
+                    <p class="text-xs text-gray-400">100% Biodegradable & dapat dikomposkan.</p>
+                </div>
+
+                <div class="bg-gray-800/50 border border-gray-700 p-6 rounded-2xl text-center hover:bg-gray-800 transition-colors">
+                    <div class="w-14 h-14 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-green">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-sm uppercase tracking-wide mb-2">Halal Terjamin</h3>
+                    <p class="text-xs text-gray-400">Material higienis, aman kontak pangan.</p>
+                </div>
+
+                <div class="bg-gray-800/50 border border-gray-700 p-6 rounded-2xl text-center hover:bg-gray-800 transition-colors">
+                    <div class="w-14 h-14 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-green">
+                        <i data-lucide="qr-code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-sm uppercase tracking-wide mb-2">Digital Tracking</h3>
+                    <p class="text-xs text-gray-400">Transparansi rantai pasok via QR Code.</p>
+                </div>
+
+                <div class="bg-gray-800/50 border border-gray-700 p-6 rounded-2xl text-center hover:bg-gray-800 transition-colors col-span-2 md:col-span-1 lg:col-span-1">
+                    <div class="w-14 h-14 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-green">
+                        <i data-lucide="store" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-sm uppercase tracking-wide mb-2">Daya Saing UMKM</h3>
+                    <p class="text-xs text-gray-400">Tingkatkan branding usaha mitra.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ekosistem" class="py-24 bg-gray-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-green font-semibold tracking-wider uppercase text-sm mb-2 block">Value Chain Transparan</span>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Langkah Ekosistem PADEBOX</h2>
+                <p class="text-lg text-gray-600">
+                    Dari lahan persawahan, kembali menyuburkan alam. Kami menerapkan siklus ekonomi sirkular untuk memastikan nol limbah <i>(zero waste)</i>.
+                </p>
+            </div>
+
+            <!-- Slot Gambar Infografis Besar -->
+            <div class="max-w-5xl mx-auto">
+                <div class="w-full aspect-video md:aspect-[21/9] bg-white rounded-3xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 p-8 shadow-sm hover:bg-gray-50 transition-colors cursor-pointer group">
+                    <i data-lucide="image-plus" class="w-16 h-16 mb-4 text-gray-300 group-hover:text-brand-green transition-colors"></i>
+                    <p class="font-medium text-lg text-center text-gray-500 group-hover:text-gray-700">[Slot Gambar: Masukkan Infografis "Ekosistem" dari PDF Anda di sini]</p>
+                    <p class="text-sm text-gray-400 mt-2 text-center">Ganti area ini dengan file gambar (JPG/PNG) diagram sirkular PADEBOX.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="katalog" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Katalog B2B PADEBOX</h2>
+                    <p class="text-gray-600">Terbuat dari pulp jerami padi dan pati singkong tanpa pemutih buatan. Diproduksi sesuai ketersediaan bahan baku musiman.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Produk 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="aspect-square img-placeholder border-none rounded-none bg-brand-light flex-shrink-0">
+                        [Foto: Eco Lunch Box (Wadah Kotak)]
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-gray-900">Premium Lunch Box</h3>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-4">Wadah kotak tertutup kuat, menahan suhu panas makanan siap saji, cocok untuk katering, bento, atau nasi lauk.</p>
+                            <div class="mb-6">
+                                <span class="text-xs font-semibold text-gray-400 uppercase">HPP Estimasi</span>
+                                <div class="text-xl font-black text-brand-green">Rp 1.500<span class="text-sm font-normal text-gray-500">/pcs</span></div>
+                            </div>
+                        </div>
+                        <button class="btn-pesan w-full py-3 rounded-xl bg-gray-50 font-semibold text-gray-700 border border-gray-200 hover:bg-brand-green hover:text-white hover:border-brand-green transition-all">
+                            Cek Kuota Produksi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="aspect-square img-placeholder border-none rounded-none bg-brand-light flex-shrink-0">
+                        [Foto: Eco Tray / Nampan Datar]
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-gray-900">Eco Tray (Nampan)</h3>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-4">Wadah datar presisi, sangat pas untuk penyajian kue, jajan pasar, atau digunakan sebagai alas di dalam hampers.</p>
+                            <div class="mb-6">
+                                <span class="text-xs font-semibold text-gray-400 uppercase">HPP Estimasi</span>
+                                <div class="text-xl font-black text-brand-green">Hubungi Admin</div>
+                            </div>
+                        </div>
+                        <button class="btn-pesan w-full py-3 rounded-xl bg-gray-50 font-semibold text-gray-700 border border-gray-200 hover:bg-brand-green hover:text-white hover:border-brand-green transition-all">
+                            Cek Kuota Produksi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="aspect-square img-placeholder border-none rounded-none bg-brand-light flex-shrink-0">
+                        [Foto: Eco Cup / Gelas & Mangkok]
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-gray-900">Eco Cup / Bowl</h3>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-4">Wadah berbentuk gelas atau mangkok kokoh. Anti bocor, pas untuk sup panas atau minuman coffee shop.</p>
+                            <div class="mb-6">
+                                <span class="text-xs font-semibold text-gray-400 uppercase">HPP Estimasi</span>
+                                <div class="text-xl font-black text-brand-green">Hubungi Admin</div>
+                            </div>
+                        </div>
+                        <button class="btn-pesan w-full py-3 rounded-xl bg-gray-50 font-semibold text-gray-700 border border-gray-200 hover:bg-brand-green hover:text-white hover:border-brand-green transition-all">
+                            Cek Kuota Produksi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sertifikasi" class="py-24 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-brand-green font-bold tracking-wider uppercase text-sm mb-2 block">Jaminan Mutu & Keamanan</span>
+                    <h2 class="text-3xl font-bold mb-6">Halal Digital Tracking & Food Grade Standards</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Kami tidak sekadar berfokus pada sisi ramah lingkungan, tetapi juga jaminan keamanan bagi konsumen akhir Anda. Kami memastikan seluruh material bebas dari kimia sintesis berbahaya (seperti styrene pada styrofoam).
+                    </p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-green flex-shrink-0"></i>
+                            <div>
+                                <strong class="block text-gray-200">100% Bebas Bahan Kimia Sintesis</strong>
+                                <span class="text-sm text-gray-500">Material murni dari pulp jerami dan ekstrak pati singkong.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-green flex-shrink-0"></i>
+                            <div>
+                                <strong class="block text-gray-200">Halal Traceability (QR Code)</strong>
+                                <span class="text-sm text-gray-500">Konsumen Anda dapat memindai QR code pada kemasan untuk melihat proses hulu ke hilir yang dipastikan bebas dari unsur non-halal (pendampingan LPPOM MUI/BPJPH).</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-green flex-shrink-0"></i>
+                            <div>
+                                <strong class="block text-gray-200">Thermal Resistance</strong>
+                                <span class="text-sm text-gray-500">Tahan terhadap suhu masakan siap saji tanpa meleleh atau mengkontaminasi makanan.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-12 lg:mt-0 grid grid-cols-2 gap-4">
+                    <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 text-center flex flex-col items-center justify-center h-40">
+                        <i data-lucide="qr-code" class="w-10 h-10 text-gray-400 mb-3"></i>
+                        <span class="text-sm font-semibold">Halal Track QR</span>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 text-center flex flex-col items-center justify-center h-40">
+                        <i data-lucide="utensils-crossed" class="w-10 h-10 text-gray-400 mb-3"></i>
+                        <span class="text-sm font-semibold">Food Grade Safe</span>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 text-center flex flex-col items-center justify-center h-40">
+                        <i data-lucide="leafy-green" class="w-10 h-10 text-gray-400 mb-3"></i>
+                        <span class="text-sm font-semibold">Compostable</span>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 text-center flex flex-col items-center justify-center h-40">
+                        <i data-lucide="shield" class="w-10 h-10 text-gray-400 mb-3"></i>
+                        <span class="text-sm font-semibold">Quality Controlled</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-b border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                <p class="text-gray-600">Informasi seputar operasional, produk, dan kemitraan bisnis.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 text-gray-800">
+                        <span>Mengapa kemitraan PADEBOX bersifat eksklusif dan menggunakan sistem waitlist?</span>
+                        <span class="transition group-open:rotate-180">
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500"></i>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 mt-1 p-5 pt-0 text-sm leading-relaxed border-t border-gray-200 mt-2 pt-4">
+                        Ketersediaan jerami sebagai bahan baku utama kami bersifat musiman, mengikuti siklus panen padi (umumnya dua kali setahun). Untuk memastikan kualitas produk dan kepastian pasokan bagi klien, kami membatasi jumlah mitra yang dapat kami layani setiap siklusnya (6-8 UMKM terpilih) melalui kontrak pra-pesan.
+                    </div>
+                </details>
+                <!-- FAQ 2 -->
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 text-gray-800">
+                        <span>Apakah aman untuk makanan berkuah panas atau berminyak?</span>
+                        <span class="transition group-open:rotate-180">
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500"></i>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 mt-1 p-5 pt-0 text-sm leading-relaxed border-t border-gray-200 mt-2 pt-4">
+                        Ya, proses kompresi tingkat tinggi dan penggunaan pati singkong membuat struktur PADEBOX sangat rapat. Produk kami mampu menahan suhu makanan siap saji, menahan kelembapan, dan minyak tanpa meleleh atau mengkontaminasi makanan Anda.
+                    </div>
+                </details>
+                <!-- FAQ 3 -->
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 text-gray-800">
+                        <span>Berapa lama waktu yang dibutuhkan agar kemasan terurai di tanah?</span>
+                        <span class="transition group-open:rotate-180">
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500"></i>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 mt-1 p-5 pt-0 text-sm leading-relaxed border-t border-gray-200 mt-2 pt-4">
+                        Dalam kondisi pengomposan alami di tanah (dengan paparan air dan mikroorganisme tanah), kemasan PADEBOX akan hancur dan terurai sempurna dalam waktu sekitar 2 hingga 6 minggu, jauh lebih cepat dan lebih aman dibandingkan plastik degradable sintesis.
+                    </div>
+                </details>
+                <!-- FAQ 4 -->
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 text-gray-800">
+                        <span>Apakah menerima custom branding (logo usaha sendiri)?</span>
+                        <span class="transition group-open:rotate-180">
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500"></i>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 mt-1 p-5 pt-0 text-sm leading-relaxed border-t border-gray-200 mt-2 pt-4">
+                        Tentu. Untuk mitra yang telah menandatangani kontrak berlangganan B2B, kami menyediakan opsi *custom sizing* dan *branding* (pencetakan logo) dengan menggunakan tinta *soy ink* (tinta kedelai) yang aman bagi lingkungan.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-950 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12 border-b border-gray-800 pb-12">
+                <!-- Info Brand (Corporate Style) -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="package" class="w-6 h-6 text-brand-green"></i>
+                        <h2 class="text-2xl font-extrabold text-white tracking-tight">PADEBOX</h2>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-sm leading-relaxed text-sm">
+                        Smart Eco-Packaging Manufacturing. Integrasi keberlanjutan sirkular dan keamanan pangan terdigitalisasi melalui kemasan berbahan limbah jerami padi berkualitas premium.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-brand-green transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-brand-green transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-brand-green transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Perusahaan -->
+                <div>
+                    <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-gray-100">Perusahaan</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#beranda" class="text-gray-400 hover:text-white transition-colors">Tentang PADEBOX</a></li>
+                        <li><a href="#ekosistem" class="text-gray-400 hover:text-white transition-colors">Proses & Manufaktur</a></li>
+                        <li><a href="#katalog" class="text-gray-400 hover:text-white transition-colors">Katalog Produk B2B</a></li>
+                        <li><a href="#sertifikasi" class="text-gray-400 hover:text-white transition-colors">Komitmen Keamanan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak B2B -->
+                <div>
+                    <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-gray-100">Kantor & Kontak</h3>
+                    <address class="not-italic text-sm text-gray-400 space-y-3">
+                        <p>Kota Salatiga,<br>Jawa Tengah, Indonesia.</p>
+                        <p class="pt-2">
+                            <a href="mailto:padeboxkita@gmail.com" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> padeboxkita@gmail.com</a>
+                        </p>
+                        <p>
+                            <a href="https://wa.me/6285546636504" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> +62 855-4663-6504</a>
+                        </p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 Econexa Team. Hak Cipta Dilindungi.</p>
+                <div class="mt-2 md:mt-0 flex gap-4">
+                    <a href="#" class="hover:text-gray-300">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-gray-300">Syarat Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-32 opacity-0 bg-gray-900 text-white px-6 py-4 rounded-xl shadow-2xl transition-all duration-500 z-[100] flex items-center gap-3 border border-gray-700 pointer-events-none">
+        <i data-lucide="info" class="w-5 h-5 text-brand-green flex-shrink-0"></i>
+        <span id="toast-message" class="font-medium text-sm">Memproses...</span>
+    </div>
+
+    <!-- Modal Form (Waitlist B2B) -->
+    <div id="order-modal" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-[110] hidden flex items-center justify-center opacity-0 transition-opacity duration-300 p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 transform scale-95 transition-transform duration-300 relative overflow-hidden" id="order-modal-content">
+            <!-- Accent Top -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-brand-green"></div>
+            
+            <div class="flex justify-between items-start mb-6 mt-2">
+                <div>
+                    <h3 class="text-2xl font-extrabold text-gray-900 mb-1">Daftar Waitlist</h3>
+                    <p class="text-brand-green font-semibold text-sm">Kemitraan Eksklusif B2B</p>
+                </div>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-gray-900 transition-colors focus:outline-none p-1 rounded-md bg-gray-50 hover:bg-gray-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <p class="text-gray-600 text-sm mb-6 bg-brand-light p-3 rounded-lg border border-green-100">
+                Kuota siklus produksi berikutnya terbatas maksimal 8 UMKM/Klien. Ajukan usaha Anda sekarang.
+            </p>
+            
+            <form id="mock-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama Perusahaan/Brand</label>
+                    <input type="text" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none transition-shadow bg-gray-50 focus:bg-white text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Estimasi Kebutuhan (pcs/bulan)</label>
+                    <select class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none transition-shadow bg-gray-50 focus:bg-white text-sm text-gray-700">
+                        <option>< 500 pcs</option>
+                        <option>500 - 1.000 pcs</option>
+                        <option>> 1.000 pcs</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email / No. Telepon PIC</label>
+                    <input type="text" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none transition-shadow bg-gray-50 focus:bg-white text-sm">
+                </div>
+                <button type="submit" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3.5 rounded-xl shadow-md transition-all mt-6 flex items-center justify-center gap-2">
+                    Kirim Pengajuan <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Navbar & Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        document.querySelectorAll('#mobile-menu a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Toast Logic
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        let toastTimeout;
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 3500);
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('order-modal');
+        const modalContent = document.getElementById('order-modal-content');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            void modal.offsetWidth; 
+            modal.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-95');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        document.querySelectorAll('.btn-pesan').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal();
+                if(!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+            });
+        });
+
+        document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.getElementById('mock-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal();
+            e.target.reset(); 
+            setTimeout(() => {
+                showToast('Pengajuan berhasil. Tim representatif kami akan menghubungi Anda.');
+            }, 400);
+        });
+    </script>
+</body>
+</html>
